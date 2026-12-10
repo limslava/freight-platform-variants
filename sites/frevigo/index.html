@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freight loads for carriers and forwarders | FreVigo</title>
+<meta name="description" content="Lines, forwarders and truckers get open freight requests from shippers moving cargo out of Asia. Quote in a minute, join with three fields.">
+<link rel="canonical" href="https://frevigo.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Freight loads for carriers and forwarders | FreVigo">
+<meta property="og:description" content="Lines, forwarders and truckers get open freight requests from shippers moving cargo out of Asia. Quote in a minute, join with three fields.">
+<meta property="og:url" content="https://frevigo.com/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "FreVigo", "url": "https://frevigo.com", "logo": "https://frevigo.com/favicon.svg"}</script>
+</head>
+<body class="fv">
+<nav class="top"><div class="in">
+ <a class="logo" href="/"><i><svg width="18" height="18" viewBox="0 0 18 18"><path d="M2 12 9 5l7 7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M3 15h12" stroke="#3ecf8e" stroke-width="2.6" stroke-linecap="round"/></svg></i><span id="bname">MoviBids</span></a>
+ <div class="links mbonly"><a href="#rates" data-t="n1">Rates</a><a href="#how" data-t="n2">How it works</a><a href="#pay" class="esc" data-t="n3">Safe payment</a><a href="#market" data-t="n4">Market news</a><a href="#" data-go="fv" data-t="n5">For carriers</a></div>
+ <div class="links fvonly" style="flex:1"><a href="#fvhow" data-t="f1">How it works</a><a href="#fvjoin" data-t="f2">Join</a><a href="#" data-go="mb" data-t="f3">For shippers</a></div>
+ <div class="seg"><button id="l-en" class="on" onclick="setLang('en')">EN</button><button id="l-ru" onclick="setLang('ru')">RU</button></div>
+ <a class="btn sec hide-s" href="#" data-go="cab" data-t="sin" style="text-decoration:none;display:inline-flex;align-items:center">Sign in</a>
+</div></nav>
+
+<div class="strip mbonly"><span><i class="dot"></i><b id="cnt">12</b> <span data-t="s1">live offers on the board</span></span><span data-t="s2">Strait of Hormuz: Jebel Ali cargo goes via Khor Fakkan, +1 day by truck</span><span class="demo" data-t="s3">Sample rates, for illustration</span></div>
+
+<!-- MOVIBIDS -->
+<main class="mbonly">
+<section class="band"><div class="in hero">
+ <div>
+  <h1 data-t="h1">See the real price of your container in 10 seconds</h1>
+  <p class="lead" data-t="h1s">From China, Vietnam, India and all of Asia to Europe, the Americas, the Middle East and Africa. All-in price under your Incoterms, with no calls and no sign-up.</p>
+  <form class="search" id="sf" onsubmit="search(event)">
+   <label class="f"><span data-t="from">From</span><select id="q-from"></select></label>
+   <label class="f"><span data-t="to">To</span><select id="q-to"></select></label>
+   <label class="f"><span data-t="cont">Container</span><select id="q-c"><option>40HQ</option><option>20GP</option><option>LCL 1 m³</option></select></label>
+   <label class="f"><span>Incoterms 2020</span><select id="q-i"><option>FOB</option><option>EXW</option><option>FCA</option><option>CIF</option><option>DAP</option></select></label>
+   <button class="btn go" data-t="find">Show prices</button>
+  </form>
+  <div class="quick" id="quick"></div>
+  <div class="trust"><span data-t="t1">450+ companies ship with us under contract</span><span class="esc" data-t="t2">You pay after loading, via a safe account</span><span data-t="t3">Price fixed until the validity date</span></div>
+ </div>
+ <div class="ticket" id="ticket" aria-live="polite"></div>
+</div></section>
+
+<section class="band" style="background:var(--soft)"><div class="in">
+ <h2 data-t="p0">Freight without the usual pain</h2>
+ <div class="pains">
+  <div class="pain"><div class="was" data-t="p1a">Two days waiting for a forwarder to send a quote</div><div class="now"><b data-t="p1b">Price on screen now</b><span data-t="p1c">Live rates from lines and forwarders, with transit time and validity.</span></div></div>
+  <div class="pain"><div class="was" data-t="p2a">Surcharges appear after the cargo is loaded</div><div class="now"><b data-t="p2b">All-in, line by line</b><span data-t="p2c">Freight, BAF, THC and documents shown under your Incoterms before you book.</span></div></div>
+  <div class="pain noesc"><div class="was" data-t="p4a">You chase five forwarders on WhatsApp for one price</div><div class="now"><b data-t="p4b">One request, many offers</b><span data-t="p4c">Lines and forwarders compete for your cargo on one screen.</span></div></div>
+  <div class="pain esc"><div class="was" data-t="p3a">100% prepayment to a company you have never met</div><div class="now"><b data-t="p3b">Money moves after loading</b><span data-t="p3c">Your payment waits in a safe account until loading is confirmed.</span></div></div>
+ </div>
+</div></section>
+
+<section class="band" id="rates"><div class="in">
+ <h2 data-t="r0">Rates you can book this week</h2>
+ <p class="lead" data-t="r1">Port to port, USD per container, platform fee included. Book in two fields: email and phone.</p>
+ <div class="chips" id="chips"></div>
+ <div class="rows" id="rows"></div>
+ <p class="note" style="margin-top:10px" data-t="r2">Did not find your lane? Leave a request and we will send a price within one working day.</p>
+</div></section>
+
+<section class="band" id="how" style="background:var(--soft)"><div class="in">
+ <h2 data-t="w0">From price to loading in three steps</h2>
+ <div class="steps">
+  <div class="step"><div class="n">1</div><h3 data-t="w1">Pick a rate</h3><p data-t="w1s">Compare price, transit and validity. Cheapest and fastest are marked.</p></div>
+  <div class="step"><div class="n">2</div><h3 data-t="w2">Book with email and phone</h3><p data-t="w2s">The quote PDF arrives by email. Your cabinet is created for you, no forms to fill.</p></div>
+  <div class="step"><div class="n">3</div><h3 data-t="w3">Track to delivery</h3><p data-t="w3s">Documents, status and payments in one cabinet, plus Telegram notifications.</p></div>
+ </div>
+</div></section>
+
+<section class="band pay esc" id="pay"><div class="in">
+ <h2 data-t="y0">Your money moves only when the cargo moves</h2>
+ <p class="lead" data-t="y1">Payment goes to a safe account at a partner bank, not to the carrier. It is released stage by stage against confirmed events.</p>
+ <div class="flow">
+  <div class="node"><b data-t="y2">You</b><small data-t="y2s">pay the quote</small></div><div class="arr" data-t="ya">→ deposit →</div>
+  <div class="node safe"><b data-t="y3">Safe account</b><small style="color:#e6edff" data-t="y3s">holds the money</small></div><div class="arr" data-t="yb">→ after loading and B/L →</div>
+  <div class="node"><b data-t="y4">Carrier</b><small data-t="y4s">gets paid</small></div>
+ </div>
+</div></section>
+
+<section class="band"><div class="in nums">
+ <div class="num"><b>450+</b><span data-t="u1">client contracts in force</span></div>
+ <div class="num"><b>5</b><span data-t="u2">continents served from Asian ports</span></div>
+ <div class="num"><b>4</b><span data-t="u3">modes: sea, rail, road, air</span></div>
+ <div class="num"><b>2</b><span data-t="u4">fields to book: email and phone</span></div>
+</div></section>
+
+<section class="band" id="market" style="background:var(--soft)"><div class="in two">
+ <div>
+  <h2 data-t="m0">Market this week</h2>
+  <div class="news" id="news"></div>
+  <p style="margin-top:12px"><a href="/news/" data-t="m9">All news</a></p>
+ </div>
+ <div class="panel">
+  <h3 data-t="a0">Rates of the week, free</h3>
+  <p class="note" data-t="a1">Every Monday: best prices on your lanes. Telegram or email, unsubscribe in one click.</p>
+  <form onsubmit="sub(event)"><select id="a-lane"></select><input id="a-mail" type="email" required placeholder="email" aria-label="email"><div class="tact" style="grid-template-columns:1fr 1fr"><button class="btn go" data-t="a2">Subscribe</button><button type="button" class="btn sec" data-go="tg" data-t="a3">Open in Telegram</button></div><div id="a-ok"></div></form>
+ </div>
+</div></section>
+
+<section class="band"><div class="in two">
+ <h2 data-t="q0">Questions before the first booking</h2>
+ <div id="faq"></div>
+</div></section>
+
+<section class="band final"><div class="in" style="display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between">
+ <div><h2 data-t="z0">Know your freight cost before lunch</h2><p class="lead" data-t="z1">Pick a lane, see the price, book with two fields.</p></div>
+ <button class="btn go" style="font-size:18px;padding:14px 26px" onclick="scrollTo({top:0,behavior:'smooth'})" data-t="find">Show prices</button>
+</div></section>
+</main>
+
+<!-- FREVIGO -->
+<main class="fvonly">
+<section class="band"><div class="in hero">
+ <div>
+  <h1 class="noesc" data-t="v1n">Loads from 450+ shippers, straight to your inbox.</h1>
+  <h1 class="esc" data-t="v1">Loads from 450+ shippers. Paid on time.</h1>
+  <p class="lead noesc" data-t="v1sn">Lines, forwarders and truckers get open requests from shippers moving cargo out of Asia to every continent. Quote in a minute, win cargo without cold calls.</p>
+  <p class="lead esc" data-t="v1s">Lines, forwarders and truckers get open requests from shippers moving cargo out of Asia to every continent. Quote in a minute, get paid from a safe account after loading.</p>
+  <form class="panel" id="fvjoin" onsubmit="join(event)" style="display:grid;gap:10px">
+   <h3 data-t="j0">Start getting requests</h3>
+   <input id="j-co" required placeholder="Company" data-ph="Компания" aria-label="Company">
+   <input id="j-mail" type="email" required placeholder="Work email" data-ph="Рабочая почта" aria-label="Work email">
+   <select id="j-cty" aria-label="Country"><option>China</option><option>Russia</option><option>UAE</option><option>Nigeria</option><option>Kenya</option><option>USA</option><option>Brazil</option></select>
+   <button class="btn go" data-t="j1">Join FreVigo</button>
+   <p class="note" data-t="j2">Three fields now. Licences and bank details later, in your cabinet.</p>
+   <label class="note" style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" required checked style="width:auto;min-height:0;margin-top:4px"><span data-t="cs">I agree to the processing of my contact details under the privacy policy.</span></label>
+   <div id="j-ok"></div>
+  </form>
+ </div>
+ <div class="ticket board">
+  <div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font:700 22px 'Space Grotesk',Inter,sans-serif" data-t="b0">Open requests today</b><span class="tag demo" data-t="dm">sample</span></div>
+  <div class="tear"></div>
+  <div class="opts" id="board"></div>
+ </div>
+</div></section>
+<section class="band" id="fvhow" style="background:var(--soft)"><div class="in">
+ <h2 data-t="v2">Why carriers join</h2>
+ <div class="steps">
+  <div class="step"><div class="n">1</div><h3 data-t="v3">Requests come to you</h3><p data-t="v3s">Filter by lanes and equipment. No cold calls, no tenders by email.</p></div>
+  <div class="step"><div class="n">2</div><h3 data-t="v4">Upload a price list once</h3><p data-t="v4s">Excel or PDF, we parse it. Your rates show to shippers with your rating.</p></div>
+  <div class="step noesc"><div class="n">3</div><h3 data-t="v6">Rated, not buried</h3><p data-t="v6s">Fast replies and on-time loading lift your offers to the top of the list.</p></div>
+  <div class="step esc"><div class="n">3</div><h3 data-t="v5">Paid after loading</h3><p data-t="v5s">The shipper's money is already in a safe account before you load.</p></div>
+ </div>
+</div></section>
+</main>
+
+<footer class="band"><div class="in">
+ <div><b id="fname">MoviBids</b><p data-t="ft">Freight marketplace: Asia to the world.</p></div>
+ <div><b data-t="fa">Lanes</b><span id="flanes"></span></div>
+ <div><b data-t="fb">Company</b><a href="#pay" class="esc" data-t="n3">Safe payment</a><a href="#market" data-t="n4">Market news</a><a href="#" data-go="fv" data-t="n5">For carriers</a></div>
+ <div><b data-t="fc">Contact</b><a id="f-mail" href="#"></a><a id="f-ph" href="#"></a><a href="#" data-go="tg">Telegram</a><a href="/privacy.html" data-t="pp">Privacy policy</a></div>
+</div></footer>
+
+<div class="sticky mbonly"><button class="btn go" onclick="openBook()" data-t="bk">Book this rate</button><button class="btn sec" data-go="tg" data-t="tg">Ask in Telegram</button></div>
+
+<dialog id="dlg"><form id="bf" onsubmit="book(event)">
+ <h3 id="bk-t"></h3><p class="note" id="bk-s"></p>
+ <input id="bk-mail" type="email" required placeholder="email" aria-label="email">
+ <input id="bk-ph" type="tel" required placeholder="phone, with country code" data-ph="телефон с кодом страны" aria-label="phone">
+ <button class="btn go" data-t="bk2">Get quote and hold the price</button>
+ <button type="button" class="btn sec" onclick="dlg.close()" data-t="cl">Close</button>
+ <p class="note"><label style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" required checked style="width:auto;min-height:0;margin-top:4px"><span data-t="cs">I agree to the processing of my contact details under the privacy policy.</span></label></p>
+ <p class="note" data-t="bk3">No password now. We create your cabinet and send the link.</p>
+ <div id="bk-ok"></div>
+</form></dialog>
+
+<script src="/config.js"></script>
+<script src="/data/rates.js"></script>
+<script src="/data/news.js"></script>
+<script src="/assets/site.js"></script>
+</body>
+</html>

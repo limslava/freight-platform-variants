@@ -1,0 +1,19 @@
+// Site settings. Edit and upload, no build needed.
+window.SITE_CONFIG = {
+  MOVIBIDS_URL: "https://movibids.com",
+  FREVIGO_URL: "https://frevigo.com",
+  CLIENT_CABINET_URL: "",        // FSP client portal, e.g. https://app.movibids.com/portal
+  SUPPLIER_CABINET_URL: "",      // FSP supplier cabinet, e.g. https://app.frevigo.com/supplier
+  LEAD_EMAIL: "",                // where form requests go if no endpoint, e.g. sales@movibids.com
+  CARRIER_EMAIL: "",             // FreVigo contact, e.g. carriers@frevigo.com
+  LEAD_ENDPOINT: "",             // optional URL that accepts POST JSON from forms; empty = opens the visitor's mail app
+  PHONE: "",                     // shown in the footer
+  TELEGRAM_URL: "",              // e.g. https://t.me/movibids ; empty hides Telegram buttons
+  METRICA_ID: 0,                 // Yandex Metrica counter number
+  GA_ID: "",                     // Google Analytics 4, e.g. G-XXXXXXX
+  UMAMI_SRC: "", UMAMI_ID: "",   // self-hosted Umami script URL and website id
+  DEMO: true,                    // true shows the "sample rates" note; set false once real rates are in data/rates.js
+  ESCROW: false,                 // true shows the safe-payment promise; switch on only when the bank partner is live
+  DEFAULT_LANG: "en",            // "en" or "ru"
+  AUTO_LANG: false               // true = Russian for visitors whose browser is in Russian
+};

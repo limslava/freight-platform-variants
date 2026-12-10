@@ -1,0 +1,11 @@
+services:
+  movibids-site:
+    environment:
+      PUBLIC_DIR: /app/site-releases/current/movibids
+    volumes:
+      - ./github-public:/app/site-releases:ro
+  frevigo-site:
+    environment:
+      PUBLIC_DIR: /app/site-releases/current/frevigo
+    volumes:
+      - ./github-public:/app/site-releases:ro
