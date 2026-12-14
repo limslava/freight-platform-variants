@@ -42,7 +42,7 @@ window.openBook=q=>{if(!cur)return;const o=cur.o[sel];$('bk-t').textContent=(q?t
 window.book=e=>{e.preventDefault();const o=cur.o[sel];sendLead('quote',{lane:cur.f+' → '+cur.t,price:o[0],unit:cur.u||$('q-c').value,days:o[1],carrier:o[2],incoterms:$('q-i').value,valid:cur.v,email:$('bk-mail').value,phone:$('bk-ph').value},$('bk-ok'),tr('Request received. A manager will send the quote to ','Запрос получен. Менеджер пришлёт КП на ')+$('bk-mail').value+'.');track('quote_request')};
 window.sub=e=>{e.preventDefault();sendLead('subscribe',{lane:$('a-lane').value,email:$('a-mail').value},$('a-ok'),tr('Subscribed. The first digest comes on Monday.','Подписка оформлена. Первый выпуск в понедельник.'));track('subscribe')};
 window.join=e=>{e.preventDefault();sendLead('carrier_signup',{company:$('j-co').value,email:$('j-mail').value,country:$('j-cty').value},$('j-ok'),tr('Thank you. We will email ','Спасибо. Мы напишем на ')+$('j-mail').value+tr(' with the cabinet link.',' и пришлём ссылку на кабинет.'));track('signup')};
-function track(n,p){try{if(window.ym&&CFG.METRICA_ID)ym(CFG.METRICA_ID,'reachGoal',n,p);if(window.gtag&&CFG.GA_ID)gtag('event',n,p||{});if(window.umami)umami.track(n,p)}catch(e){}}
+function track(n,p){try{if(window.ym&&CFG.METRICA_ID)ym(CFG.METRICA_ID,'reachGoal',n,p);if(window.gtag&&CFG.GA_ID)gtag('event',n,p||{})}catch(e){}}
 function sendLead(type,d,box,okText){const payload=Object.assign({type,brand:FV?'frevigo':'movibids',lang:L,page:location.href,sent_at:new Date().toISOString()},d);
 const done=()=>{box.innerHTML='<div class="ok">'+esc(okText)+'</div>'};
 const mail=()=>{const to=CFG.LEAD_EMAIL||'';if(!to){box.innerHTML='<div class="ok">'+esc(tr('Form is not connected yet. Please write to us by email.','Форма ещё не подключена. Напишите нам на почту.'))+'</div>';return}
@@ -53,10 +53,6 @@ const slug=r=>(r.f+'-'+r.t).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-
 function news(){$('news').innerHTML=NEWS.slice(0,3).map(n=>`<a href="${esc((FV?(CFG.MOVIBIDS_URL||''):'')+n.link)}"><b>${esc(L==='ru'?n.ru:n.en)}</b><br><small>${esc(n.kind==='digest'?tr('Digest, source linked','Дайджест, ссылка на источник'):tr('Our rate review','Наш обзор ставок'))} · ${esc(new Date(n.date+'T12:00').toLocaleDateString(L==='ru'?'ru-RU':'en-GB',{day:'numeric',month:'short'}))}</small></a>`).join('')}
 function flanes(){$('flanes').innerHTML=R.slice(0,6).map(r=>`<a href="${esc((FV?(CFG.MOVIBIDS_URL||''):'')+'/routes/'+slug(r)+'.html')}">${esc(r.f)} → ${esc(r.t)}</a>`).join('')}
 function go(k){const t={fv:CFG.FREVIGO_URL,mb:CFG.MOVIBIDS_URL,cab:FV?CFG.SUPPLIER_CABINET_URL:CFG.CLIENT_CABINET_URL,tg:CFG.TELEGRAM_URL}[k];if(t)location.href=t}
-function analytics(){const add=(src,attrs)=>{const sc=document.createElement('script');sc.async=1;sc.src=src;Object.entries(attrs||{}).forEach(([k,v])=>sc.setAttribute(k,v));document.head.appendChild(sc)};
-if(CFG.METRICA_ID){window.ym=window.ym||function(){(ym.a=ym.a||[]).push(arguments)};ym.l=+new Date();add('https://mc.yandex.ru/metrika/tag.js');ym(CFG.METRICA_ID,'init',{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true})}
-if(CFG.GA_ID){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',CFG.GA_ID);add('https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(CFG.GA_ID))}
-if(CFG.UMAMI_SRC&&CFG.UMAMI_ID)add(CFG.UMAMI_SRC,{'data-website-id':CFG.UMAMI_ID})}
 function faq(){$('faq').innerHTML=FAQ[L].map((q,i)=>`<details ${i?'':'open'}><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('')}
 function board(){$('board').innerHTML=BOARD.map(b=>`<div class="opt"><span><b>${esc(b[0])}</b><br><small>${esc(b[1])} · ${esc(L==='ru'?b[2].replace('ready','готов'):b[2])}</small></span><span class="tag ${b[3][0]==='0'?'':'f'}">${esc(L==='ru'?b[3].replace(/bids?/,'ставк.'):b[3])}</span></div>`).join('')}
 window.setLang=l=>{L=l;document.documentElement.lang=l;$('l-en').classList.toggle('on',l==='en');$('l-ru').classList.toggle('on',l==='ru');document.querySelectorAll('[data-t]').forEach(e=>{const k=e.dataset.t;e.textContent=l==='ru'&&RU[k]?RU[k]:EN[k]});faq();rows();ticket();lanes();board();news();document.querySelectorAll('[data-ph]').forEach(e=>{e.dataset.en??=e.placeholder;e.placeholder=l==='ru'?e.dataset.ph:e.dataset.en})};
@@ -70,7 +66,7 @@ $('bname').textContent=$('fname').textContent=FV?'FreVigo':'MoviBids';
 const em=CFG.CONTACT_EMAIL||(FV?CFG.CARRIER_EMAIL:undefined)||CFG.LEAD_EMAIL;if(em){$('f-mail').textContent=em;$('f-mail').href='mailto:'+em}else $('f-mail').remove();
 if(CFG.PHONE){$('f-ph').textContent=CFG.PHONE;$('f-ph').href='tel:'+CFG.PHONE.replace(/[^+0-9]/g,'')}else $('f-ph').remove();
 const want=new URLSearchParams(location.search).get('lane');const hit=R.find(r=>slug(r)===want);if(hit){cur=hit}
-fillTo();faq();rows();board();lanes();news();flanes();if(hit){$('q-from').value=hit.f;fillTo();$('q-to').value=hit.t}ticket();analytics();
+fillTo();faq();rows();board();lanes();news();flanes();if(hit){$('q-from').value=hit.f;fillTo();$('q-to').value=hit.t}ticket();
 if(['ru','en'].includes(CFG.DEFAULT_LANG)&&CFG.DEFAULT_LANG!=='en')setLang(CFG.DEFAULT_LANG);
 else if(CFG.AUTO_LANG&&(navigator.language||'').startsWith('ru'))setLang('ru');
 }

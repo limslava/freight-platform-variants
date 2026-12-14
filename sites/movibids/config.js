@@ -12,7 +12,10 @@ window.SITE_CONFIG = {
   TELEGRAM_URL: "",              // e.g. https://t.me/movibids ; empty hides Telegram buttons
   METRICA_ID: 0,                 // Yandex Metrica counter number
   GA_ID: "",                     // Google Analytics 4, e.g. G-XXXXXXX
-  UMAMI_SRC: "", UMAMI_ID: "",   // self-hosted Umami script URL and website id
+  UMAMI_SITES: {
+    "movibids.com": "0c9806fe-3d45-4690-ac0c-f13399f048c4",
+    "movibids.ru": "fe001d0d-8781-4467-b9a9-9807647b8263"
+  },
   DEMO: true,                    // true shows the "sample rates" note; set false once real rates are in data/rates.js
   ESCROW: false,                 // true shows the safe-payment promise; switch on only when the bank partner is live
   DEFAULT_LANG: "en",            // "en" or "ru"
