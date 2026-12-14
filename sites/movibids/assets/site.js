@@ -67,7 +67,7 @@ document.documentElement.classList.toggle('escrow',!!CFG.ESCROW);
 if(!CFG.DEMO)document.querySelectorAll('.demo').forEach(e=>e.remove());
 document.querySelectorAll('[data-go]').forEach(a=>{if(a.dataset.go==='tg'&&!CFG.TELEGRAM_URL){a.style.display='none';return}a.addEventListener('click',e=>{e.preventDefault();go(a.dataset.go)})});
 $('bname').textContent=$('fname').textContent=FV?'FreVigo':'MoviBids';
-const em=FV?(CFG.CARRIER_EMAIL||CFG.LEAD_EMAIL):CFG.LEAD_EMAIL;if(em){$('f-mail').textContent=em;$('f-mail').href='mailto:'+em}else $('f-mail').remove();
+const em=CFG.CONTACT_EMAIL||(FV?CFG.CARRIER_EMAIL:undefined)||CFG.LEAD_EMAIL;if(em){$('f-mail').textContent=em;$('f-mail').href='mailto:'+em}else $('f-mail').remove();
 if(CFG.PHONE){$('f-ph').textContent=CFG.PHONE;$('f-ph').href='tel:'+CFG.PHONE.replace(/[^+0-9]/g,'')}else $('f-ph').remove();
 const want=new URLSearchParams(location.search).get('lane');const hit=R.find(r=>slug(r)===want);if(hit){cur=hit}
 fillTo();faq();rows();board();lanes();news();flanes();if(hit){$('q-from').value=hit.f;fillTo();$('q-to').value=hit.t}ticket();analytics();

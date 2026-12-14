@@ -5,9 +5,10 @@ window.SITE_CONFIG = {
   CLIENT_CABINET_URL: "",        // FSP client portal, e.g. https://app.movibids.com/portal
   SUPPLIER_CABINET_URL: "",      // FSP supplier cabinet, e.g. https://app.frevigo.com/supplier
   LEAD_EMAIL: "",                // where form requests go if no endpoint, e.g. sales@movibids.com
+  CONTACT_EMAIL: "info@movibids.com", // public footer email, independent of forms
   CARRIER_EMAIL: "",             // FreVigo contact, e.g. carriers@frevigo.com
   LEAD_ENDPOINT: "",             // optional URL that accepts POST JSON from forms; empty = opens the visitor's mail app
-  PHONE: "",                     // shown in the footer
+  PHONE: "+971 55 385 0837",      // shown in the footer
   TELEGRAM_URL: "",              // e.g. https://t.me/movibids ; empty hides Telegram buttons
   METRICA_ID: 0,                 // Yandex Metrica counter number
   GA_ID: "",                     // Google Analytics 4, e.g. G-XXXXXXX
